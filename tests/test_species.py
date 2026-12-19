@@ -1,6 +1,6 @@
 import pytest
 
-from kestrel_audio.species import NUM_CLASSES, Labels, normalise
+from watcher_audio.species import NUM_CLASSES, Labels, normalise
 
 
 def labels(n=5, header=True):

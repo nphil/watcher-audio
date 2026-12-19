@@ -184,5 +184,5 @@ def choose_device(info: GpuInfo, *, min_free_mib: int, breaker_open: bool = Fals
 
 
 def env_forced_device() -> str:
-    v = os.environ.get("KESTREL_AUDIO_DEVICE", "auto").strip().lower()
+    v = os.environ.get("WATCHER_AUDIO_DEVICE", "auto").strip().lower()
     return v if v in ("auto", "cpu", "cuda") else "auto"

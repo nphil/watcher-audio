@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from kestrel_audio import speech
-from kestrel_audio.codec import SR
-from kestrel_audio.scoring import Survey
-from kestrel_audio.species import Labels
+from watcher_audio import speech
+from watcher_audio.codec import SR
+from watcher_audio.scoring import Survey
+from watcher_audio.species import Labels
 
 HOP = speech.VAD_CHUNK / speech.VAD_SR          # 32 ms
 

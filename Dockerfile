@@ -38,23 +38,23 @@ RUN pip install -r /tmp/requirements.txt
 
 COPY --from=models /models /models
 WORKDIR /app
-COPY kestrel_audio ./kestrel_audio
+COPY watcher_audio ./watcher_audio
 COPY assets/icon-512.png assets/favicon-32.png assets/favicon.ico ./assets/
 
 ARG VERSION=0.0.0-dev
-ENV KESTREL_AUDIO_VERSION=${VERSION} \
-    KESTREL_AUDIO_MODELS=/models \
-    KESTREL_AUDIO_DATA=/data \
-    KESTREL_AUDIO_ASSETS=/app/assets \
+ENV WATCHER_AUDIO_VERSION=${VERSION} \
+    WATCHER_AUDIO_MODELS=/models \
+    WATCHER_AUDIO_DATA=/data \
+    WATCHER_AUDIO_ASSETS=/app/assets \
     NVIDIA_DRIVER_CAPABILITIES=compute,utility
-LABEL org.opencontainers.image.title="Kestrel Audio" \
-      org.opencontainers.image.description="Makes Kestrel bird and animal sound previews audible, and cleaner only when proven safe" \
-      org.opencontainers.image.source="https://github.com/nphil/kestrel-audio" \
+LABEL org.opencontainers.image.title="Watcher Audio" \
+      org.opencontainers.image.description="Makes Watcher bird and animal sound previews audible, and cleaner only when proven safe" \
+      org.opencontainers.image.source="https://github.com/nphil/watcher-audio" \
       org.opencontainers.image.licenses="MIT"
 
 VOLUME /data
 EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-  CMD curl -fsS "http://127.0.0.1:${KESTREL_AUDIO_PORT:-8787}/healthz" || exit 1
+  CMD curl -fsS "http://127.0.0.1:${WATCHER_AUDIO_PORT:-8787}/healthz" || exit 1
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["python", "-m", "kestrel_audio"]
+CMD ["python", "-m", "watcher_audio"]

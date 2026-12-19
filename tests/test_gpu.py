@@ -1,4 +1,4 @@
-from kestrel_audio.gpu import GpuInfo, NO_GPU, choose_device
+from watcher_audio.gpu import GpuInfo, NO_GPU, choose_device
 
 FREE = GpuInfo(True, "Tesla P40", 9000, 24576)
 
@@ -30,7 +30,7 @@ def test_configuration_can_force_either_device():
 
 
 # ---------------------------------------------------------------------------------------------- footprint (who is "us" on a shared GPU)
-from kestrel_audio.gpu import Footprint
+from watcher_audio.gpu import Footprint
 
 
 def table_of(state):

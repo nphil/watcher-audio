@@ -1,6 +1,6 @@
 # Third-party notices
 
-Kestrel Audio's own code is MIT-licensed (see `LICENSE`). The container image also carries the components below.
+Watcher Audio's own code is MIT-licensed (see `LICENSE`). The container image also carries the components below.
 
 ## Models
 
@@ -14,7 +14,7 @@ for Bioacoustics", 2025.
 **Bird MixIT sound-separation models (4-source and 8-source)**: Copyright Google LLC, licensed under the Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0). Source: https://github.com/google-research/sound-separation/tree/master/models/bird_mixit ,
 checkpoints `gs://gresearch/sound_separation/bird_mixit_model_checkpoints/` (`output_sources4/model.ckpt-3223090`,
-`output_sources8/model.ckpt-2178900`). **Modified:** Kestrel Audio ships these weights converted to ONNX by
+`output_sources8/model.ckpt-2178900`). **Modified:** Watcher Audio ships these weights converted to ONNX by
 `tools/convert_mixit.py` (graph rewritten for onnxruntime, numerics checked against the TensorFlow original); the conversion
 changes the file format, not the trained weights. Please cite S. Wisdom et al., "Unsupervised Sound Separation Using Mixture
 Invariant Training", NeurIPS 2020 (https://arxiv.org/abs/2006.12701), and T. Denton, S. Wisdom, J. R. Hershey, "Improving Bird

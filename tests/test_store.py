@@ -1,7 +1,7 @@
 """Queue order, idempotence, restart recovery and retention."""
 import pytest
 
-from kestrel_audio.store import FAILED, PENDING, READY, RUNNING, Store
+from watcher_audio.store import FAILED, PENDING, READY, RUNNING, Store
 
 DAY = 86400.0
 

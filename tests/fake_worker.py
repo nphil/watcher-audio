@@ -1,4 +1,4 @@
-"""Stand-in worker process for the manager tests: same JSON-lines protocol as kestrel_audio.worker, no models.
+"""Stand-in worker process for the manager tests: same JSON-lines protocol as watcher_audio.worker, no models.
 
 Behaviour is driven by the species name: "Gpu Fault" fails on the GPU only, "Bad Clip" is a failed (not faulty) job, "Crash"
 exits mid-job, "Hang" never answers; anything else succeeds.
@@ -8,7 +8,7 @@ import os
 import sys
 import time
 
-device = os.environ.get("KESTREL_AUDIO_WORKER_DEVICE", "cpu")
+device = os.environ.get("WATCHER_AUDIO_WORKER_DEVICE", "cpu")
 out = os.fdopen(os.dup(1), "w", buffering=1)
 
 

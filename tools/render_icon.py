@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Render the kestrel-audio icon set from the Kestrel falcon tile.
+"""Render the watcher-audio icon set from the Watcher brand tile.
 
-The audio member of the Kestrel family: the same falcon tile as the camera app (cut to a
+The audio member of the Watcher family: the same brand tile as the Watcher app (cut to a
 crisp rounded square, transparent corners) with a waveform of rounded bars tucked into the
-empty lower-right of the plate, clear of the falcon's face. The falcon is never redrawn;
+empty lower-right of the plate, clear of the falcon's mark. The tile is never redrawn;
 the bars are drawn at 4x and averaged down.
 
 Outputs (all inside assets/, deterministic: no timestamps, fixed PNG options):
@@ -23,10 +23,10 @@ from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
-SOURCE = ASSETS / "kestrel-icon-source.png"
+SOURCE = ASSETS / "watcher-icon-source.png"
 
 SIZE = 512
-PAD = 0.04          # transparent margin, same as the Kestrel brand icon
+PAD = 0.04          # transparent margin, same as the Watcher brand icon
 CORNER = 0.215      # corner radius as a share of tile width (matches the artwork)
 SS = 4              # supersampling for drawn parts
 
@@ -177,7 +177,7 @@ def svg_text() -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         f'viewBox="0 0 {SIZE} {SIZE}" width="{SIZE}" height="{SIZE}">\n'
-        f'<title>Kestrel Audio</title>\n<defs>{"".join(defs)}'
+        f'<title>Watcher Audio</title>\n<defs>{"".join(defs)}'
         f'<filter id="halo" x="-10%" y="-10%" width="120%" height="120%">'
         f'<feGaussianBlur stdDeviation="{inner * 0.012:.2f}"/></filter></defs>\n'
         f'<image x="{pad}" y="{pad}" width="{inner}" height="{inner}" '

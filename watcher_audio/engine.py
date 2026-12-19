@@ -19,7 +19,7 @@ from .scoring import Hit, pick_alternatives, rank_species
 from .species import Labels, LocalSpecies
 from .speech import VAD_FILE, SileroVad, SpeechDetector, voice_classes
 
-log = logging.getLogger("kestrel_audio.engine")
+log = logging.getLogger("watcher_audio.engine")
 
 CUDA_OVERHEAD_MIB = 160     # the CUDA context and cuDNN/cuBLAS handles sit outside onnxruntime's arena (measured 115-170 MiB)
 RESIDENT_WEIGHTS_MIB = 520  # what stays on the GPU between runs: Perch 413 + both separators 76 + slack

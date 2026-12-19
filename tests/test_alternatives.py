@@ -5,10 +5,10 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from kestrel_audio import config
-from kestrel_audio.engine import Engine
-from kestrel_audio.scoring import Survey, local_probabilities, pick_alternatives, rank_species, softmax
-from kestrel_audio.species import NUM_CLASSES, Labels, LocalList, LocalSpecies, is_sound_event, parse_local_list
+from watcher_audio import config
+from watcher_audio.engine import Engine
+from watcher_audio.scoring import Survey, local_probabilities, pick_alternatives, rank_species, softmax
+from watcher_audio.species import NUM_CLASSES, Labels, LocalList, LocalSpecies, is_sound_event, parse_local_list
 
 NAMES = ["Cyanocitta cristata", "Strix varia", "Canis latrans", "Pseudacris crucifer", "Thryothorus ludovicianus", "Wind", "Chirp_and_tweet",
          "Bubo virginianus", "Poecile carolinensis", "Turdus migratorius", "Rain"]
@@ -163,8 +163,8 @@ def engine(tmp_path, monkeypatch):
     names = [f"Genus{i} species" for i in range(NUM_CLASSES - 3)] + ["Wind", "Rain", "Chirp_and_tweet"]
     names[10], names[11], names[12] = "Strix varia", "Bubo virginianus", "Cyanocitta cristata"
     (models / "perch_v2_labels.txt").write_text("inat2024_fsd50k\n" + "\n".join(names) + "\n")
-    monkeypatch.setenv("KESTREL_AUDIO_DATA", str(tmp_path / "data"))
-    monkeypatch.setenv("KESTREL_AUDIO_MODELS", str(models))
+    monkeypatch.setenv("WATCHER_AUDIO_DATA", str(tmp_path / "data"))
+    monkeypatch.setenv("WATCHER_AUDIO_MODELS", str(models))
     return Engine(config.load(), "cpu")
 
 

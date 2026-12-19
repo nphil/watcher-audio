@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from kestrel_audio import dsp, shaping
+from watcher_audio import dsp, shaping
 
 SR = dsp.SR
 CALLS = ((1.0, 0.4), (2.7, 0.4), (4.2, 0.4))

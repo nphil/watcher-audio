@@ -314,7 +314,7 @@ def finalize_model(model, sources: int, opset: int):
             "license": "Apache-2.0, Copyright Google LLC (weights and code)",
             "input": f"{ONNX_INPUT}: float32 [1, 1, samples], mono, {SAMPLE_RATE} Hz",
             "output": f"{ONNX_OUTPUT}: float32 [1, {sources}, samples], same length as the input",
-            "converter": f"kestrel-audio tools/convert_mixit.py; tensorflow {tf.__version__}, tf2onnx {tf2onnx.__version__}, "
+            "converter": f"watcher-audio tools/convert_mixit.py; tensorflow {tf.__version__}, tf2onnx {tf2onnx.__version__}, "
             f"onnx {onnx.__version__}, opset {opset}",
         },
     )

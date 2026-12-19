@@ -3,7 +3,7 @@ import random
 
 import pytest
 
-from kestrel_audio.verify import (Candidate, Reference, choose, eligible, loud_ok, native_ok, select_sources)
+from watcher_audio.verify import (Candidate, Reference, choose, eligible, loud_ok, native_ok, select_sources)
 
 REF = Reference(native_score=0.60, loud_score=0.50, contrast_db=20.0)
 

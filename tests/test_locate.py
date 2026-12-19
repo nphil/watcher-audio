@@ -1,7 +1,7 @@
 """Where the matched moment is: window grid, best run, 8 s cap, margins and the fallbacks."""
 import pytest
 
-from kestrel_audio.locate import fallback_segment, pick_segment, whole_clip_segment, window_starts
+from watcher_audio.locate import fallback_segment, pick_segment, whole_clip_segment, window_starts
 
 
 def curve(clip, peaks, default=0.0):

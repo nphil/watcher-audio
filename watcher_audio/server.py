@@ -1,5 +1,5 @@
 """HTTP API. Open without a key: `/`, `/healthz`, `/api/status`, `/icon-512.png`, favicons. Everything under `/v1`
-needs the header `X-Kestrel-Audio-Key`. `/api/key` shows the key, to clients on the home network only."""
+needs the header `X-Watcher-Audio-Key`. `/api/key` shows the key, to clients on the home network only."""
 from __future__ import annotations
 
 import hmac
@@ -113,12 +113,12 @@ def job_info(job: Job, store: Store) -> dict[str, Any]:
 
 
 def create_app(cfg: Config, store: Store, manager: Manager, key: str, labels: Labels | None = None) -> FastAPI:
-    app = FastAPI(title="Kestrel Audio", version=__version__, docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Watcher Audio", version=__version__, docs_url=None, redoc_url=None, openapi_url=None)
     static = PACKAGE_DIR / "static"
 
-    def auth(x_kestrel_audio_key: str | None = Header(default=None)) -> None:
-        if not x_kestrel_audio_key or not hmac.compare_digest(x_kestrel_audio_key.encode(), key.encode()):
-            raise HTTPException(status_code=401, detail="missing or wrong X-Kestrel-Audio-Key")
+    def auth(x_watcher_audio_key: str | None = Header(default=None)) -> None:
+        if not x_watcher_audio_key or not hmac.compare_digest(x_watcher_audio_key.encode(), key.encode()):
+            raise HTTPException(status_code=401, detail="missing or wrong X-Watcher-Audio-Key")
 
     @app.exception_handler(HTTPException)
     async def _http_error(_: Request, exc: HTTPException) -> JSONResponse:

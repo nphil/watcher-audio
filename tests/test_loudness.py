@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from kestrel_audio import loudness as L
+from watcher_audio import loudness as L
 
 SR = 22050
 

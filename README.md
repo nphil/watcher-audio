@@ -1,16 +1,18 @@
-<p align="center"><img src="assets/icon-512.png" alt="Kestrel Audio" width="160"></p>
+<p align="center"><img src="assets/icon-512.png" alt="Watcher Audio" width="160"></p>
 
-# Kestrel Audio
+# Watcher Audio
 
-**Makes the sound of a Kestrel bird or animal detection actually audible, and cleaner only when that is proven safe.**
+Called Kestrel Audio before 0.4.0.
 
-Part of the [Kestrel](https://github.com/nphil/kestrel) family: a small service that runs on your home server next to
-BirdNET-Go and hands the Kestrel app a *preview* of each detected call.
+**Makes the sound of a Watcher bird or animal detection actually audible, and cleaner only when that is proven safe.**
+
+Part of the [Watcher](https://github.com/nphil/watcher) family: a small service that runs on your home server next to
+BirdNET-Go and hands the Watcher app a *preview* of each detected call.
 
 ## What it does, in plain words
 
 The clips BirdNET-Go saves are recorded about **100 times too quietly**. Tap play on a "Blue Jay" and you hear almost
-nothing. Kestrel Audio fixes that in three steps:
+nothing. Watcher Audio fixes that in three steps:
 
 1. **It finds the moment.** Google's *Perch* bird AI listens to the 15 second clip and says where it was surest that the
    animal was calling. That moment (usually 5 to 9 seconds, plus half a second either side) is the preview.
@@ -34,7 +36,7 @@ nothing. Kestrel Audio fixes that in three steps:
    named come back as **"could also be"**, with how sure it is and where in the clip it is loudest.
 
 What you notice: the preview sits right on the animal, it is loud enough to hear, and a "Cleaned" mark appears only when a
-clean-up passed the check. When Perch disagrees with BirdNET-Go, Kestrel offers the other species next to a button that plays
+clean-up passed the check. When Perch disagrees with BirdNET-Go, Watcher offers the other species next to a button that plays
 what each one sounds like.
 
 ### Why not just clean everything?
@@ -52,7 +54,7 @@ preview that Perch liked noticeably less than the untouched moment (the largest 
 
 ## Where it runs
 
-An Unraid container (`ghcr.io/nphil/kestrel-audio`), next to the GPU apps. It is polite about the shared video card:
+An Unraid container (`ghcr.io/nphil/watcher-audio`), next to the GPU apps. It is polite about the shared video card:
 
 * It uses the **GPU only while it has work**, and only if at least 2.5 GB of video memory is free; otherwise it works on
   the CPU (slower, same result). Its own share is held under 1.5 GB and is about 0.7 GB between clips and at most about 1.2 GB at its peak (measured on a Tesla P40), then 0 once it unloads.
@@ -63,19 +65,19 @@ An Unraid container (`ghcr.io/nphil/kestrel-audio`), next to the GPU apps. It is
 ## Install on Unraid
 
 1. Install the **Nvidia Driver** plugin (skip if you only want the CPU).
-2. Docker tab, **Add Container**, pick the template `kestrel-audio` (or paste
-   `https://raw.githubusercontent.com/nphil/kestrel-audio/main/unraid/kestrel-audio.xml` as the template URL), set the GPU
+2. Docker tab, **Add Container**, pick the template `watcher-audio` (or paste
+   `https://raw.githubusercontent.com/nphil/watcher-audio/main/unraid/watcher-audio.xml` as the template URL), set the GPU
    (`NVIDIA_VISIBLE_DEVICES` = your card's UUID from `nvidia-smi -L`) and the app-data folder, apply.
 3. Open the WebUI: the status page shows the queue, how many previews were made today, how many were cleaned, whether it is on
    the GPU or CPU, and its video-memory use. The same page shows the **API key** (to people on your home network only); the
    key is also the text file `key` in the app-data folder.
-4. Give the Kestrel Home Assistant integration the address (`http://<server>:8787`) and the key.
+4. Give the Watcher Home Assistant integration the address (`http://<server>:8787`) and the key.
 
 ## For developers
 
 * HTTP API: [`docs/api.md`](docs/api.md). `POST /v1/jobs` with the clip, then `GET /v1/previews/<id>/info` and
   `GET /v1/previews/<id>` (audio/mp4, Range, ETag).
-* Layout: `kestrel_audio/` (`locate.py` finds the moment, `verify.py` is the safety gate, `loudness.py` is the loudness,
+* Layout: `watcher_audio/` (`locate.py` finds the moment, `verify.py` is the safety gate, `loudness.py` is the loudness,
   limiter and AAC trim, `shaping.py` is the hush between calls, the animal's pitch range and the voice ducking, `speech.py`
   finds human voices, `pipeline.py` ties them together, `manager.py` / `worker.py` run the models in a separate process,
   `server.py` is the API, `species.py` is the local species list, `scoring.py` turns Perch's answer into scores and alternatives).
@@ -86,7 +88,7 @@ An Unraid container (`ghcr.io/nphil/kestrel-audio`), next to the GPU apps. It is
   Everything runs in FP32 (the P40's FP16 is 1/64 speed) through ONNX Runtime 1.26, the last release built for CUDA 12 (newer
   ones dropped Pascal cards).
 * Release: run the **build-and-push** workflow with `version` (`X.Y.Z`) and `notes`; it runs the tests, builds the image,
-  smoke-tests it on the CPU path, pushes `ghcr.io/nphil/kestrel-audio:X.Y.Z` and `:latest`, and publishes the GitHub Release
+  smoke-tests it on the CPU path, pushes `ghcr.io/nphil/watcher-audio:X.Y.Z` and `:latest`, and publishes the GitHub Release
   that Unraid's ShipLog shows. Without a version it only builds and tests.
 
 ## Honest limits

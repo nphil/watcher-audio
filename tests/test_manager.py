@@ -3,10 +3,10 @@ import asyncio
 
 import pytest
 
-from kestrel_audio import config, gpu
-from kestrel_audio.manager import Manager
-from kestrel_audio.store import Store
-from kestrel_audio.worker import looks_like_gpu_fault
+from watcher_audio import config, gpu
+from watcher_audio.manager import Manager
+from watcher_audio.store import Store
+from watcher_audio.worker import looks_like_gpu_fault
 
 
 class OrtLike(Exception):
@@ -28,7 +28,7 @@ def test_allocator_errors_that_never_name_the_gpu_still_count_as_gpu_faults():
 
 @pytest.fixture
 def mgr(tmp_path, monkeypatch):
-    monkeypatch.setenv("KESTREL_AUDIO_DATA", str(tmp_path))
+    monkeypatch.setenv("WATCHER_AUDIO_DATA", str(tmp_path))
     cfg = config.load()
     store = Store(cfg.data_dir, cfg.inbox_dir, cfg.previews_dir, cfg.db_path)
     state = {"free": 9000}
@@ -76,7 +76,7 @@ FAKE = [sys.executable, str(Path(__file__).with_name("fake_worker.py"))]
 def run_queue(tmp_path, monkeypatch, species_list, *, free=9000, settle=6.0, **overrides):
     """Start a manager with the fake worker, submit one job per species, wait until all are finished, and return
     (store, manager-state-after, detection ids)."""
-    monkeypatch.setenv("KESTREL_AUDIO_DATA", str(tmp_path))
+    monkeypatch.setenv("WATCHER_AUDIO_DATA", str(tmp_path))
     cfg = dataclasses.replace(config.load(), idle_unload_s=1, job_timeout_gpu_s=3, job_timeout_cpu_s=3, **overrides)
     store = Store(cfg.data_dir, cfg.inbox_dir, cfg.previews_dir, cfg.db_path)
     seen = {}

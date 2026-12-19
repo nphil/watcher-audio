@@ -35,7 +35,7 @@ def looks_like_gpu_fault(exc: BaseException, device: str = "cuda") -> bool:
 
 def main() -> int:
     cfg = config.load()
-    device = os.environ.get("KESTREL_AUDIO_WORKER_DEVICE", "cpu")
+    device = os.environ.get("WATCHER_AUDIO_WORKER_DEVICE", "cpu")
     proto = os.fdopen(os.dup(1), "w", buffering=1)
     os.dup2(2, 1)                                   # anything a library prints goes to the log, not the protocol
 

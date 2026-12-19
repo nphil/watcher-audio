@@ -71,7 +71,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/nphil/kestrel-audio
+          images: ghcr.io/nphil/watcher-audio
           # :latest moves ONLY on a release, so the pulled image always carries a real
           # org.opencontainers.image.version label (ShipLog resolves it to this repo's GitHub Releases).
           tags: |
@@ -88,13 +88,13 @@ jobs:
         with:
           context: .
           load: true
-          tags: kestrel-audio:smoke
+          tags: watcher-audio:smoke
           build-args: VERSION=${{ env.VERSION }}
           cache-from: type=gha
           cache-to: type=gha,mode=max,ignore-error=true
 
       - name: Smoke test the image on the CPU path (the runner has no GPU)
-        run: python3 tools/smoke_test.py kestrel-audio:smoke
+        run: python3 tools/smoke_test.py watcher-audio:smoke
 
       - name: Build and push
         uses: docker/build-push-action@v6
@@ -144,7 +144,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.rel.outputs.tag }}
-          name: Kestrel Audio ${{ steps.rel.outputs.tag }}
+          name: Watcher Audio ${{ steps.rel.outputs.tag }}
           body: ${{ steps.rel.outputs.body }}
           generate_release_notes: true
           make_latest: true

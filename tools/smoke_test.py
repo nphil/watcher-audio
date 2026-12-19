@@ -4,7 +4,7 @@
 Starts the container on the CPU path, drives the HTTP API with a synthetic clip and checks every contract the Home
 Assistant integration relies on, then loads each ONNX model inside the container and runs it once.
 
-    python3 tools/smoke_test.py kestrel-audio:smoke
+    python3 tools/smoke_test.py watcher-audio:smoke
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import urllib.error
 import urllib.request
 import wave
 
-IMAGE = sys.argv[1] if len(sys.argv) > 1 else "kestrel-audio:smoke"
+IMAGE = sys.argv[1] if len(sys.argv) > 1 else "watcher-audio:smoke"
 NAME = "ka-smoke"
 PORT = 18787
 BASE = f"http://127.0.0.1:{PORT}"
@@ -42,7 +42,7 @@ def fail(msg: str) -> None:
 def http(method: str, path: str, *, key: str | None = None, body: bytes | None = None, headers: dict | None = None):
     h = dict(headers or {})
     if key:
-        h["X-Kestrel-Audio-Key"] = key
+        h["X-Watcher-Audio-Key"] = key
     req = urllib.request.Request(BASE + path, data=body, method=method, headers=h)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -71,7 +71,7 @@ def synthetic_clip(seconds: int = 15, sr: int = 48000) -> bytes:
 
 def main() -> None:
     sh("docker", "rm", "-f", "-v", NAME, check=False)
-    sh("docker", "run", "-d", "--name", NAME, "-p", f"{PORT}:8787", "-e", "KESTREL_AUDIO_DEVICE=cpu", "-e", "KESTREL_AUDIO_CPU_CLEANUP=0", IMAGE)
+    sh("docker", "run", "-d", "--name", NAME, "-p", f"{PORT}:8787", "-e", "WATCHER_AUDIO_DEVICE=cpu", "-e", "WATCHER_AUDIO_CPU_CLEANUP=0", IMAGE)
 
     for _ in range(60):
         try:
@@ -85,12 +85,12 @@ def main() -> None:
     print("healthz ok")
 
     code, _, page = http("GET", "/")
-    assert code == 200 and b"Kestrel Audio" in page, f"status page: {code}"
+    assert code == 200 and b"Watcher Audio" in page, f"status page: {code}"
     code, hdr, png = http("GET", "/icon-512.png")
     assert code == 200 and png[:4] == b"\x89PNG", f"icon: {code}"
     assert http("GET", "/favicon.ico")[0] == 200
     code, _, body = http("GET", "/api/status")
-    assert code == 200 and json.loads(body)["service"] == "kestrel-audio"
+    assert code == 200 and json.loads(body)["service"] == "watcher-audio"
     assert http("GET", "/v1/stats")[0] == 401 and http("GET", "/v1/stats", key="nope")[0] == 401
     print("open endpoints and auth ok")
 
@@ -147,9 +147,9 @@ def main() -> None:
     # every ONNX model loads and runs on the CPU inside the image
     code = (
         "import numpy as np\n"
-        "from kestrel_audio.mixit import OrtMixit\n"
-        "from kestrel_audio.perch import OrtPerch\n"
-        "from kestrel_audio.speech import SileroVad\n"
+        "from watcher_audio.mixit import OrtMixit\n"
+        "from watcher_audio.perch import OrtPerch\n"
+        "from watcher_audio.speech import SileroVad\n"
         "x = (0.1 * np.random.default_rng(0).standard_normal(22050 * 6)).astype('float32')\n"
         "for k in (4, 8):\n"
         "    y = OrtMixit(f'/models/mixit{k}.onnx', k, device='cpu', threads=2, vram_mib=0).separate(x)\n"

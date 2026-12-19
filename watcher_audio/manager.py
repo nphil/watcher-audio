@@ -20,7 +20,7 @@ from . import __version__, gpu
 from .config import Config
 from .store import Job, Store, iso
 
-log = logging.getLogger("kestrel_audio.manager")
+log = logging.getLogger("watcher_audio.manager")
 
 BREAKER_SECONDS = 600
 HELLO_TIMEOUT_S = 60
@@ -37,7 +37,7 @@ class Manager:
     def __init__(self, cfg: Config, store: Store, *, probe: Callable[[], gpu.GpuInfo] = gpu.query,
                  worker_cmd: list[str] | None = None):
         self.cfg, self.store, self._probe = cfg, store, probe
-        self._worker_cmd = worker_cmd or [sys.executable, "-m", "kestrel_audio.worker"]
+        self._worker_cmd = worker_cmd or [sys.executable, "-m", "watcher_audio.worker"]
         self._proc: asyncio.subprocess.Process | None = None
         self._device: str | None = None
         self._last_activity = time.monotonic()
@@ -210,7 +210,7 @@ class Manager:
             return
         self._proc = None
         env = dict(os.environ)
-        env["KESTREL_AUDIO_WORKER_DEVICE"] = device
+        env["WATCHER_AUDIO_WORKER_DEVICE"] = device
         threads = str(self.cfg.cpu_threads if device == "cpu" else 2)
         for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
             env[var] = threads
@@ -311,7 +311,7 @@ class Manager:
         errors = self.store.last_errors(10)
         errors = sorted(errors + list(self.system_errors), key=lambda e: e["at"] or "", reverse=True)[:10]
         return {
-            "service": "kestrel-audio", "version": __version__, "uptimeS": int(time.time() - self.started),
+            "service": "watcher-audio", "version": __version__, "uptimeS": int(time.time() - self.started),
             "queue": {"waiting": waiting, "running": running, "depth": waiting + running},
             "worker": w,
             "gpu": {"available": info.available, "freeMiB": info.free_mib, "totalMiB": info.total_mib, "name": info.name},

@@ -1,5 +1,5 @@
 {
-"source": "Atlanta: BirdNET-Go range filter (threshold 0.03, 2026-10-03) plus Kestrel's camera classifier species",
+"source": "Atlanta: BirdNET-Go range filter (threshold 0.03, 2026-10-03) plus Watcher's camera classifier species",
 "updatedAt": "2026-10-03",
 "species": [
 {"scientific": "Accipiter striatus", "common": "Sharp-shinned Hawk"},

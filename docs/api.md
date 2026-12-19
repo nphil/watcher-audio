@@ -1,7 +1,7 @@
-# Kestrel Audio API
+# Watcher Audio API
 
-Base URL: `http://<unraid-ip>:8787`. Everything under `/v1` needs the header `X-Kestrel-Audio-Key: <key>`.
-The key is a text file named `key` in the app data folder (`/mnt/nvme/appdata/kestrel-audio/key` on the home server);
+Base URL: `http://<unraid-ip>:8787`. Everything under `/v1` needs the header `X-Watcher-Audio-Key: <key>`.
+The key is a text file named `key` in the app data folder (`/mnt/nvme/appdata/watcher-audio/key` on the home server);
 it is created on first start and can also be revealed on the status page from the home network.
 
 Open without a key: `GET /` (status page), `GET /healthz`, `GET /api/status`, `GET /icon-512.png`, `GET /favicon.ico`,
@@ -45,7 +45,7 @@ DELETE /v1/previews/<detection_id>       -> 200 {"deleted": true|false}       (i
 | `cleaned` | `true` only when a clean-up passed the Perch re-check and was shipped |
 | `scores` | `{original, preview}`: how sure Perch is of the species on the untouched moment and on the shipped preview, both measured at the preview's loudness. A shipped clean-up never scores lower than the untouched moment: not at the original volume, not at preview volume, not on the decoded AAC file (no tolerance) |
 | `speech` | `null`, or `{seconds, attenuated}` when a human voice was heard in the moment (a speech detector and Perch's own speech classes both have to hear it): for how many seconds, and what was done. `attenuated` is `full` (the stretch was turned down 40 dB), `outside` (the voice speaks over the call, so only the pitches outside the animal's own range were turned down) or `null` (it stays: turning it down cost Perch some of the animal, or Perch does not know the species and could not check) |
-| `alternatives` | **Could also be.** Up to three other species that Perch hears more strongly than the one you posted, strongest first, or `[]` when it hears nothing stronger, or `null` when the clip was not looked at (older job, no species list, `KESTREL_AUDIO_ALTERNATIVES=0`). Each is `{species, scientific, score, raw, windowsHigh, window}` — see below |
+| `alternatives` | **Could also be.** Up to three other species that Perch hears more strongly than the one you posted, strongest first, or `[]` when it hears nothing stronger, or `null` when the clip was not looked at (older job, no species list, `WATCHER_AUDIO_ALTERNATIVES=0`). Each is `{species, scientific, score, raw, windowsHigh, window}` — see below |
 | `announced` | Perch's own view of the species you posted, same shape as an alternative plus `rank` (1 = the local species Perch hears most strongly), or `null` when Perch has no such class or the clip was not looked at |
 | `loudnessLufs`, `durationS` | measured on the shipped file |
 | `loudnessHeldDb` | how far under the -16 LUFS target the preview was left on purpose (0 = at the target). The target is a ceiling: the gain stops where the calls would be squashed by the limiter or the background would be lifted past -30 dBFS |
@@ -87,7 +87,7 @@ class for gets alternatives too (one pass instead of none).
 
 What "local" means: the species that can be real where the microphone is. Home Assistant sends BirdNET-Go's own list (its location filter at this
 time of year; 291 species today) and sends it again whenever it changes. Until it has, a built-in list is used (the same filter on 2026-10-03 plus
-the species of Kestrel's camera classifier). The species BirdNET-Go named is always a contender, listed or not.
+the species of Watcher's camera classifier). The species BirdNET-Go named is always a contender, listed or not.
 
 ```
 GET    /v1/local-species   -> 200 {source, updatedAt, count, matched, custom}   custom = a list was sent; matched = names Perch knows
@@ -109,15 +109,15 @@ timing and the last errors. `GET /healthz` is the Docker health check.
 
 | variable | default | meaning |
 |---|---|---|
-| `KESTREL_AUDIO_DEVICE` | `auto` | `auto` (GPU when enough memory is free, else CPU), `cpu`, or `cuda` |
-| `KESTREL_AUDIO_MIN_FREE_VRAM_MIB` | `2500` | free GPU memory needed before the GPU is used |
-| `KESTREL_AUDIO_GPU_CAP_MIB` | `1500` | the worker's own GPU budget |
-| `KESTREL_AUDIO_IDLE_UNLOAD_S` | `120` | idle seconds before the worker (and its GPU memory) exits |
-| `KESTREL_AUDIO_CPU_THREADS` | `4` | threads for CPU work (max 4) |
-| `KESTREL_AUDIO_CPU_CLEANUP` | `1` | `0` = on the CPU path only make the moment loud, skip the clean-up search |
-| `KESTREL_AUDIO_RETENTION_DAYS` | `30` | previews older than this are deleted |
-| `KESTREL_AUDIO_CAP_MB` | `2048` | storage cap; oldest previews are deleted first |
-| `KESTREL_AUDIO_MAX_BODY_MB` | `20` | largest accepted clip |
-| `KESTREL_AUDIO_MAX_CLIP_S` | `60` | longest accepted clip |
-| `KESTREL_AUDIO_ALTERNATIVES` | `3` | "could also be" species reported per clip (0-10); `0` = none, and a clip whose species Perch does not know gets no extra Perch pass |
-| `KESTREL_AUDIO_PORT` | `8787` | listen port |
+| `WATCHER_AUDIO_DEVICE` | `auto` | `auto` (GPU when enough memory is free, else CPU), `cpu`, or `cuda` |
+| `WATCHER_AUDIO_MIN_FREE_VRAM_MIB` | `2500` | free GPU memory needed before the GPU is used |
+| `WATCHER_AUDIO_GPU_CAP_MIB` | `1500` | the worker's own GPU budget |
+| `WATCHER_AUDIO_IDLE_UNLOAD_S` | `120` | idle seconds before the worker (and its GPU memory) exits |
+| `WATCHER_AUDIO_CPU_THREADS` | `4` | threads for CPU work (max 4) |
+| `WATCHER_AUDIO_CPU_CLEANUP` | `1` | `0` = on the CPU path only make the moment loud, skip the clean-up search |
+| `WATCHER_AUDIO_RETENTION_DAYS` | `30` | previews older than this are deleted |
+| `WATCHER_AUDIO_CAP_MB` | `2048` | storage cap; oldest previews are deleted first |
+| `WATCHER_AUDIO_MAX_BODY_MB` | `20` | largest accepted clip |
+| `WATCHER_AUDIO_MAX_CLIP_S` | `60` | longest accepted clip |
+| `WATCHER_AUDIO_ALTERNATIVES` | `3` | "could also be" species reported per clip (0-10); `0` = none, and a clip whose species Perch does not know gets no extra Perch pass |
+| `WATCHER_AUDIO_PORT` | `8787` | listen port |

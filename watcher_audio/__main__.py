@@ -1,4 +1,4 @@
-"""`python -m kestrel_audio` starts the service."""
+"""`python -m watcher_audio` starts the service."""
 from __future__ import annotations
 
 import logging
@@ -23,7 +23,7 @@ def build_app():
     @asynccontextmanager
     async def lifespan(_app):
         await manager.start()
-        logging.getLogger("kestrel_audio").info("kestrel-audio %s ready on :%d (data %s)", __version__, cfg.port, cfg.data_dir)
+        logging.getLogger("watcher_audio").info("watcher-audio %s ready on :%d (data %s)", __version__, cfg.port, cfg.data_dir)
         yield
         await manager.stop()
         store.close()

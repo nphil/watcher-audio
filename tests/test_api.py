@@ -4,13 +4,13 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from kestrel_audio import config
-from kestrel_audio.server import caller_is_lan, create_app, is_lan, job_info, load_or_create_key
-from kestrel_audio.species import Labels
-from kestrel_audio.store import Store
+from watcher_audio import config
+from watcher_audio.server import caller_is_lan, create_app, is_lan, job_info, load_or_create_key
+from watcher_audio.species import Labels
+from watcher_audio.store import Store
 
 KEY = "k" * 64
-H = {"X-Kestrel-Audio-Key": KEY}
+H = {"X-Watcher-Audio-Key": KEY}
 
 
 class FakeManager:
@@ -21,13 +21,13 @@ class FakeManager:
         self.kicked += 1
 
     def stats(self):
-        return {"service": "kestrel-audio", "queue": {"depth": 0}}
+        return {"service": "watcher-audio", "queue": {"depth": 0}}
 
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    monkeypatch.setenv("KESTREL_AUDIO_DATA", str(tmp_path))
-    monkeypatch.setenv("KESTREL_AUDIO_ASSETS", str(tmp_path / "assets"))
+    monkeypatch.setenv("WATCHER_AUDIO_DATA", str(tmp_path))
+    monkeypatch.setenv("WATCHER_AUDIO_ASSETS", str(tmp_path / "assets"))
     (tmp_path / "assets").mkdir()
     (tmp_path / "assets" / "icon-512.png").write_bytes(b"\x89PNGfake")
     cfg = config.load()
@@ -63,7 +63,7 @@ def test_everything_under_v1_needs_the_key(env):
     for method, url in (("get", "/v1/stats"), ("post", "/v1/jobs?detection_id=1&species=x"), ("get", "/v1/previews/1"),
                         ("get", "/v1/previews/1/info"), ("delete", "/v1/previews/1")):
         assert getattr(client, method)(url).status_code == 401
-        assert getattr(client, method)(url, headers={"X-Kestrel-Audio-Key": "wrong"}).status_code == 401
+        assert getattr(client, method)(url, headers={"X-Watcher-Audio-Key": "wrong"}).status_code == 401
 
 
 def test_submit_validates_and_queues(env):
@@ -248,7 +248,7 @@ def test_an_oversized_species_list_is_refused(env):
 
 
 def test_the_status_says_how_many_of_the_listed_species_perch_knows(tmp_path, monkeypatch):
-    monkeypatch.setenv("KESTREL_AUDIO_DATA", str(tmp_path))
+    monkeypatch.setenv("WATCHER_AUDIO_DATA", str(tmp_path))
     cfg = config.load()
     store = Store(cfg.data_dir, cfg.inbox_dir, cfg.previews_dir, cfg.db_path)
     client = TestClient(create_app(cfg, store, FakeManager(), KEY, labels=Labels(["Strix varia", "Cyanocitta cristata", "Wind"])))

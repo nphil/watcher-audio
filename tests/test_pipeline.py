@@ -4,11 +4,11 @@ import shutil
 import numpy as np
 import pytest
 
-from kestrel_audio import candidates, dsp, loudness, speech
-from kestrel_audio.codec import SR, AacCodec
-from kestrel_audio.locate import window_starts
-from kestrel_audio.pipeline import PreviewError, finalize, make_preview
-from kestrel_audio.scoring import Survey, WindowScores
+from watcher_audio import candidates, dsp, loudness, speech
+from watcher_audio.codec import SR, AacCodec
+from watcher_audio.locate import window_starts
+from watcher_audio.pipeline import PreviewError, finalize, make_preview
+from watcher_audio.scoring import Survey, WindowScores
 
 needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is needed for the AAC step")
 

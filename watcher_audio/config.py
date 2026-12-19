@@ -64,7 +64,7 @@ class Config:
 
     @property
     def db_path(self) -> Path:
-        return self.data_dir / "kestrel-audio.db"
+        return self.data_dir / "watcher-audio.db"
 
     @property
     def key_path(self) -> Path:
@@ -77,29 +77,29 @@ class Config:
 
 
 def load() -> Config:
-    data = Path(_env("KESTREL_AUDIO_DATA", "/data"))
+    data = Path(_env("WATCHER_AUDIO_DATA", "/data"))
     return Config(
-        version=_env("KESTREL_AUDIO_VERSION", "0.0.0-dev"),
+        version=_env("WATCHER_AUDIO_VERSION", "0.0.0-dev"),
         data_dir=data,
-        models_dir=Path(_env("KESTREL_AUDIO_MODELS", "/models")),
-        assets_dir=Path(_env("KESTREL_AUDIO_ASSETS", str(REPO_DIR / "assets"))),
-        host=_env("KESTREL_AUDIO_HOST", "0.0.0.0"),
-        port=_int("KESTREL_AUDIO_PORT", 8787),
-        device=_env("KESTREL_AUDIO_DEVICE", "auto").lower(),
-        min_free_vram_mib=_int("KESTREL_AUDIO_MIN_FREE_VRAM_MIB", 2500),
-        gpu_cap_mib=_int("KESTREL_AUDIO_GPU_CAP_MIB", 1500),
-        perch_arena_mib=_int("KESTREL_AUDIO_PERCH_ARENA_MIB", 900),
-        perch_batch_gpu=_int("KESTREL_AUDIO_PERCH_BATCH_GPU", 4),
-        perch_batch_cpu=_int("KESTREL_AUDIO_PERCH_BATCH_CPU", 8),
-        cpu_threads=max(1, min(_int("KESTREL_AUDIO_CPU_THREADS", 4), 4)),
-        cpu_nice=_int("KESTREL_AUDIO_CPU_NICE", 10),
-        idle_unload_s=_int("KESTREL_AUDIO_IDLE_UNLOAD_S", 120),
-        job_timeout_gpu_s=_int("KESTREL_AUDIO_JOB_TIMEOUT_GPU_S", 300),
-        job_timeout_cpu_s=_int("KESTREL_AUDIO_JOB_TIMEOUT_CPU_S", 900),
-        cpu_cleanup=_env("KESTREL_AUDIO_CPU_CLEANUP", "1") not in ("0", "false", "no"),
-        retention_days=_int("KESTREL_AUDIO_RETENTION_DAYS", 30),
-        cap_bytes=_int("KESTREL_AUDIO_CAP_MB", 2048) * 1024 * 1024,
-        max_body_bytes=_int("KESTREL_AUDIO_MAX_BODY_MB", 20) * 1024 * 1024,
-        max_clip_s=float(_env("KESTREL_AUDIO_MAX_CLIP_S", "60")),
-        alternatives=max(0, min(_int("KESTREL_AUDIO_ALTERNATIVES", 3), 10)),
+        models_dir=Path(_env("WATCHER_AUDIO_MODELS", "/models")),
+        assets_dir=Path(_env("WATCHER_AUDIO_ASSETS", str(REPO_DIR / "assets"))),
+        host=_env("WATCHER_AUDIO_HOST", "0.0.0.0"),
+        port=_int("WATCHER_AUDIO_PORT", 8787),
+        device=_env("WATCHER_AUDIO_DEVICE", "auto").lower(),
+        min_free_vram_mib=_int("WATCHER_AUDIO_MIN_FREE_VRAM_MIB", 2500),
+        gpu_cap_mib=_int("WATCHER_AUDIO_GPU_CAP_MIB", 1500),
+        perch_arena_mib=_int("WATCHER_AUDIO_PERCH_ARENA_MIB", 900),
+        perch_batch_gpu=_int("WATCHER_AUDIO_PERCH_BATCH_GPU", 4),
+        perch_batch_cpu=_int("WATCHER_AUDIO_PERCH_BATCH_CPU", 8),
+        cpu_threads=max(1, min(_int("WATCHER_AUDIO_CPU_THREADS", 4), 4)),
+        cpu_nice=_int("WATCHER_AUDIO_CPU_NICE", 10),
+        idle_unload_s=_int("WATCHER_AUDIO_IDLE_UNLOAD_S", 120),
+        job_timeout_gpu_s=_int("WATCHER_AUDIO_JOB_TIMEOUT_GPU_S", 300),
+        job_timeout_cpu_s=_int("WATCHER_AUDIO_JOB_TIMEOUT_CPU_S", 900),
+        cpu_cleanup=_env("WATCHER_AUDIO_CPU_CLEANUP", "1") not in ("0", "false", "no"),
+        retention_days=_int("WATCHER_AUDIO_RETENTION_DAYS", 30),
+        cap_bytes=_int("WATCHER_AUDIO_CAP_MB", 2048) * 1024 * 1024,
+        max_body_bytes=_int("WATCHER_AUDIO_MAX_BODY_MB", 20) * 1024 * 1024,
+        max_clip_s=float(_env("WATCHER_AUDIO_MAX_CLIP_S", "60")),
+        alternatives=max(0, min(_int("WATCHER_AUDIO_ALTERNATIVES", 3), 10)),
     )
