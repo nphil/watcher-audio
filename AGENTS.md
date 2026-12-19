@@ -14,4 +14,8 @@ Python service (FastAPI) that finds, loudens and (when proven safe) cleans the s
 Run the **build-and-push** GitHub workflow (`.github/workflows/docker.yml`) with `version` (X.Y.Z) and `notes`: it tests, builds, smoke-tests, pushes `ghcr.io/nphil/watcher-audio:X.Y.Z` and `:latest`, and publishes the GitHub Release. See README "For developers".
 
 ## Deployment
-The live container's app data is `/mnt/nvme/appdata/watcher-audio` on the Unraid host.
+Runs as an Unraid container on the home server (port 8787, template `unraid/watcher-audio.xml`, app data
+`/mnt/nvme/appdata/watcher-audio`). As of 19 December 2026 the live container is still the old `kestrel-audio` (image 0.3.0,
+app data `/mnt/nvme/appdata/kestrel-audio`): the switch to 0.4.0 waits for the owner's go, because Home Assistant's Watcher
+integration must change to the new key header (Watcher 2.0.3) at the same moment. The steps are in the Watcher repository,
+`AGENTS.md`, "State and open work". Remove this paragraph's second sentence once the switch is done.
