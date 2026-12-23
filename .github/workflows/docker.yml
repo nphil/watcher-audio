@@ -1,6 +1,6 @@
 name: build-and-push
 
-# Same release shape as nphil's other Unraid apps (HomeLabber, Cody):
+# Same release shape as Nphil's other Unraid apps (HomeLabber, Cody):
 #   * a push to main builds nothing;
 #   * dispatching this workflow WITH a version (X.Y.Z, no leading v) cuts a release: the image is tagged X.Y.Z and
 #     latest, a v-tag is created, and a GitHub Release is published whose body is `notes` (the changelog the ShipLog
